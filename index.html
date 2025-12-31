@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Yess - AI-Powered Sales Development Platform</title>
+      <style>
+                * {
+                              margin: 0;
+                              padding: 0;
+                              box-sizing: border-box;
+                }
+
+                body {
+                              font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                              color: #232222;
+                              line-height: 1.6;
+                              background-color: #ffffff;
+                }
+
+                h1, h2, h3, h4, h5, h6 {
+                              font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                              font-weight: 600;
+                }
+
+                /* Header */
+                header {
+                              background: #ffffff;
+                              border-bottom: 1px solid #ECE8E8;
+                              padding: 1rem 2rem;
+                              position: sticky;
+                              top: 0;
+                              z-index: 100;
+                }
+
+                .header-content {
+                              max-width: 1400px;
+                              margin: 0 auto;
+                              display: flex;
+                              justify-content: space-between;
+                              align-items: center;
+                }
+
+                .logo {
+                              font-size: 24px;
+                              font-weight: 700;
+                              color: #232222;
+                              text-decoration: none;
+                              letter-spacing: -0.5px;
+                }
+
+                nav {
+                              display: flex;
+                              gap: 2rem;
+                              align-items: center;
+                }
+
+                nav a {
+                              color: #828080;
+                              text-decoration: none;
+                              font-size: 14px;
+                              transition: color 0.2s;
+                }
+
+                nav a:hover {
+                              color: #232222;
+                }
+
+                .btn {
+                              padding: 0.75rem 1.5rem;
+                              border-radius: 0.25rem;
+                              font-weight: 600;
+                              font-size: 14px;
+                              text-decoration: none;
+                              border: none;
+                              cursor: pointer;
+                              transition: all 0.2s;
+                              display: inline-block;
+                }
+
+                .btn-primary {
+                              background: #00CDD1;
+                              color: #ffffff;
+                }
+
+                .btn-primary:hover {
+                              background: #00A6A9;
+                }
+
+                .btn-secondary {
+                              background: transparent;
+                              color: #232222;
+                              border: 2px solid #232222;
+                }
+
+                .btn-secondary:hover {
+                              background: #F9F9F9;
+                }
+
+                /* Hero Section */
+                .hero {
+                              background: linear-gradient(135deg, #F9F9F9 0%, #ffffff 100%);
+                              padding: 6rem 2rem;
+                              text-align: center;
+                }
+
+                .hero-content {
+                              max-width: 1000px;
+                              margin: 0 auto;
+                }
+
+                .hero h1 {
+                              font-size: 3.5rem;
+                              line-height: 1.1;
+                              margin-bottom: 1.5rem;
+                              color: #232222;
+                              font-weight: 700;
+                }
+
+                .hero-subtitle {
+                              font-size: 1.25rem;
+                              color: #828080;
+                              margin-bottom: 2rem;
+                              max-width: 800px;
+                              margin-left: auto;
+                              margin-right: auto;
+                }
+
+                .hero-cta {
+                              display: flex;
+                              gap: 1rem;
+                              justify-content: center;
+                              margin-bottom: 4rem;
+                }
+
+                .hero-visual {
+                              background: white;
+                              border: 1px solid #ECE8E8;
+                              border-radius: 1rem;
+                              padding: 3rem;
+                              box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.05), 0px 15px 25px -5px rgba(0, 0, 0, 0.10);
+                              margin-top: 2rem;
+                }
+
+                /* Step Indicator */
+                .step-indicator {
+                              display: flex;
+                              justify-content: center;
+                              gap: 1rem;
+                              margin-bottom: 4rem;
+                              flex-wrap: wrap;
+                }
+
+                .step {
+                              display: flex;
+                              align-items: center;
+                              gap: 0.5rem;
+                }
+
+                .step-circle {
+                              width: 36px;
+                              height: 36px;
+                              border-radius: 50%;
+                              background: #DBF2F2;
+                              border: 2px solid #00CDD1;
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                              font-weight: 600;
+                              color: #00CDD1;
+                              font-size: 14px;
+                }
+
+                .step-circle.completed {
+                              background: #00CDD1;
+                              color: white;
+                }
+
+                .step-label {
+                              font-size: 14px;
+                              color: #828080;
+                              white-space: nowrap;
+                }
+
+                .step-label.active {
+                              color: #232222;
+                              font-weight: 600;
+                }
+
+                .step-arrow {
+                              color: #D8D3D3;
+                              font-size: 16px;
+                }
+
+                @media (max-width: 768px) {
+                              .step-arrow {
+                                                display: none;
+                              }
+                }
+
+                /* Features Section */
+                .features {
+                              padding: 5rem 2rem;
+                              background: #ffffff;
+                }
+
+                .section-container {
+                              max-width: 1400px;
+                              margin: 0 auto;
+                }
+
+                .section-title {
+                              font-size: 2.5rem;
+                              margin-bottom: 1rem;
+                              color: #232222;
+                              text-align: center;
+                }
+
+                .section-description {
+                              font-size: 1.1rem;
+                              color: #828080;
+                              text-align: center;
+                              margin-bottom: 3rem;
+                              max-width: 600px;
+                              margin-left: auto;
+                              margin-right: auto;
+                }
+
+                .features-grid {
+                              display: grid;
+                              grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                              gap: 2rem;
+                }
+
+                .feature-card {
+                              padding: 2rem;
+                              background: #F9F9F9;
+                              border: 1px solid #ECE8E8;
+                              border-radius: 0.5rem;
+                              transition: all 0.2s;
+                }
+
+                .feature-card:hover {
+                              border-color: #00CDD1;
+                              box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.05), 0px 15px 25px -5px rgba(0, 0, 0, 0.10);
+                }
+
+                .feature-icon {
+                              font-size: 28px;
+                              margin-bottom: 1rem;
+                }
+
+                .feature-card h3 {
+                              font-size: 1.125rem;
+                              margin-bottom: 0.75rem;
+                              color: #232222;
+                }
+
+                .feature-card p {
+                              color: #828080;
+                              font-size: 14px;
+                              line-height: 1.6;
+                }
+
+                /* Workflow Section */
+                .workflow {
+                              padding: 5rem 2rem;
+                              background: #F9F9F9;
+                }
+
+                .workflow-content {
+                              max-width: 1400px;
+                              margin: 0 auto;
+                              display: grid;
+                              grid-template-columns: 1fr 1fr;
+                              gap: 3rem;
+                              align-items: center;
+                }
+
+                .workflow-text h2 {
+                              font-size: 2.5rem;
+                              margin-bottom: 2rem;
+                              color: #232222;
+                }
+
+                .workflow-step {
+                              display: flex;
+                              gap: 1rem;
+                              margin-bottom: 1.5rem;
+                }
+
+                .workflow-step-number {
+                              width: 28px;
+                              height: 28px;
+                              background: #00CDD1;
+                              color: white;
+                              border-radius: 50%;
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                              font-weight: 600;
+                              flex-shrink: 0;
+                }
+
+                .workflow-step-content h4 {
+                              font-size: 1rem;
+                              margin-bottom: 0.5rem;
+                              color: #232222;
+                }
+
+                .workflow-step-content p {
+                              font-size: 14px;
+                              color: #828080;
+                }
+
+                .workflow-image {
+                              background: white;
+                              border: 1px solid #ECE8E8;
+                              border-radius: 1rem;
+                              padding: 2rem;
+                              min-height: 400px;
+                              display: flex;
+                              align-items: center;
+                              justify-content: center;
+                              color: #B6B2B2;
+                }
+
+                /* Results Section */
+                .results {
+                              padding: 5rem 2rem;
+                              background: white;
+                }
+
+                .results-content {
+                              max-width: 1400px;
+                              margin: 0 auto;
+                              display: grid;
+                              grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                              gap: 2rem;
+                }
+
+                .result-card {
+                              text-align: center;
+                              padding: 2rem;
+                }
+
+                .result-number {
+                              font-size: 2.5rem;
+                              color: #00CDD1;
+                              font-weight: 700;
+                              margin-bottom: 0.5rem;
+                }
+
+                .result-label {
+                              color: #828080;
+                              font-size: 14px;
+                              margin-bottom: 0.75rem;
+                }
+
+                .result-description {
+                              font-size: 14px;
+                              color: #828080;
+                              line-height: 1.6;
+                }
+
+                /* CTA Section */
+                .cta-section {
+                              padding: 4rem 2rem;
+                              background: #232222;
+                              color: white;
+                              text-align: center;
+                }
+
+                .cta-content {
+                              max-width: 800px;
+                              margin: 0 auto;
+                }
+
+                .cta-section h2 {
+                              font-size: 2.5rem;
+                              margin-bottom: 1rem;
+                }
+
+                .cta-section p {
+                              font-size: 1.1rem;
+                              margin-bottom: 2rem;
+                              opacity: 0.9;
+                }
+
+                .cta-section .btn {
+                              background: #00CDD1;
+                              color: #ffffff;
+                }
+
+                .cta-section .btn:hover {
+                              background: #00A6A9;
+                }
+
+                /* Footer */
+                footer {
+                              background: #232222;
+                              color: #828080;
+                              padding: 3rem 2rem;
+                              border-top: 1px solid #3a3a3a;
+                }
+
+                .footer-content {
+                              max-width: 1400px;
+                              margin: 0 auto;
+                              display: grid;
+                              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                              gap: 2rem;
+                              margin-bottom: 2rem;
+                }
+
+                .footer-section h4 {
+                              color: white;
+                              margin-bottom: 1rem;
+                              font-size: 14px;
+                              font-weight: 600;
+                }
+
+                .footer-section a {
+                              color: #828080;
+                              text-decoration: none;
+                              font-size: 14px;
+                              display: block;
+                              margin-bottom: 0.75rem;
+                              transition: color 0.2s;
+                }
+
+                .footer-section a:hover {
+                              color: white;
+                }
+
+                .footer-bottom {
+                              display: flex;
+                              justify-content: space-between;
+                              align-items: center;
+                              border-top: 1px solid #3a3a3a;
+                              padding-top: 2rem;
+                              flex-wrap: wrap;
+                              gap: 1rem;
+                }
+
+                .footer-bottom p {
+                              font-size: 14px;
+                }
+
+                @media (max-width: 768px) {
+                              .hero h1 {
+                                                font-size: 2.5rem;
+                              }
+
+                              .hero-cta {
+                                                flex-direction: column;
+                              }
+
+                              .workflow-content {
+                                                grid-template-columns: 1fr;
+                              }
+
+                              .workflow-image {
+                                                min-height: 250px;
+                              }
+
+                              nav {
+                                                gap: 1rem;
+                              }
+
+                              .footer-bottom {
+                                                flex-direction: column;
+                                                text-align: center;
+                              }
+                }
+            </style>
+  </head>
+  <body>
+        <!-- Header -->
+        <header>
+                  <div class="header-content">
+                                <a href="#" class="logo">yess</a>a>
+                                <nav>
+                                                  <a href="#features">Features</a>a>
+                                                  <a href="#workflow">How It Works</a>a>
+                                                  <a href="#results">Results</a>a>
+                                                  <a href="#cta">Get Started</a>a>
+                                                  <button class="btn btn-primary">Sign In</button>button>
+                                </nav>
+                  </div>div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+                  <div class="hero-content">
+                                <h1>Automate Your Outreach & Close More Deals</h1>
+                              <p class="hero-subtitle">Yess is the AI-powered SDR platform that helps sales teams qualify leads faster, generate personalized outreach, and scale revenue without scaling headcount.</p>p>
+                              <div class="hero-cta">
+                                              <button class="btn btn-primary">Start Free Trial</button>button>
+                                              <button class="btn btn-secondary">Book a Demo</button>button>
+                              </div>div>
+                              
+                              <!-- Step Indicator -->
+                              <div class="step-indicator">
+                                              <div class="step">
+                                                                  <div class="step-circle completed">✓</div>div>
+                                                                  <span class="step-label">Details</span>span>
+                                              </div>div>
+                                              <div class="step-arrow">→</div>div>
+                                              <div class="step">
+                                                                  <div class="step-circle completed">✓</div>div>
+                                                                  <span class="step-label">Audience</span>span>
+                                              </div>div>
+                                              <div class="step-arrow">→</div>div>
+                                              <div class="step">
+                                                                  <div class="step-circle active">3</div>div>
+                                                                  <span class="step-label active">Messaging</span>span>
+                                              </div>div>
+                                              <div class="step-arrow">→</div>div>
+                                              <div class="step">
+                                                                  <div class="step-circle">4</div>div>
+                                                                  <span class="step-label">Sequence</span>span>
+                                              </div>div>
+                                              <div class="step-arrow">→</div>div>
+                                              <div class="step">
+                                                                  <div class="step-circle">5</div>div>
+                                                                  <span class="step-label">Review</span>span>
+                                              </div>div>
+                              </div>div>
+                  
+                              <div class="hero-visual">
+                                              <p style="color: #B6B2B2; font-size: 14px;">Campaign builder interface with lead targeting & personalization</p>p>
+                              </div>div>
+                  </div>div>
+        </section>section>
+  
+      <!-- Features Section -->
+      <section class="features" id="features">
+              <div class="section-container">
+                          <h2 class="section-title">Powerful Features Built for Modern Sales Teams</h2>
+                          <p class="section-description">Everything you need to find, engage, and convert qualified prospects</p>p>
+                          
+                          <div class="features-grid">
+                                          <div class="feature-card">
+                                                              <div class="feature-icon">🎯</div>div>
+                                                              <h3>Intelligent Lead Targeting</h3>
+                                                              <p>Define your Ideal Customer Profile with advanced filtering on seniority, role, company size, industry, and location. Access millions of qualified leads in seconds.</p>
+                                          </div>div>
+                          
+                                          <div class="feature-card">
+                                                              <div class="feature-icon">✨</div>div>
+                                                              <h3>AI-Generated Messaging</h3>
+                                                              <p>Generate personalized, compelling outreach messages in seconds. Our AI learns from your best-performing campaigns to continuously improve results.</p>
+                                          </div>div>
+                          
+                                          <div class="feature-card">
+                                                              <div class="feature-icon">📊</div>div>
+                                                              <h3>Real-Time Lead Preview</h3>
+                                                              <p>See live samples of your target audience with detailed profiles, LinkedIn links, and engagement metrics before launching your campaign.</p>
+                                          </div>div>
+                          
+                                          <div class="feature-card">
+                                                              <div class="feature-icon">⏱️</div>div>
+                                                              <h3>Intelligent Sequencing</h3>
+                                                              <p>Automate multi-touch campaigns with AI-optimized timing and follow-ups. Reach prospects when they're most likely to engage.</p>
+                                          </div>div>
+                          
+                                          <div class="feature-card">
+                                                              <div class="feature-icon">📈</div>div>
+                                                              <h3>Advanced Analytics</h3>
+                                                              <p>Track campaign performance in real-time. Get insights on open rates, response rates, and conversion metrics with actionable recommendations.</p>
+                                          </div>div>
+                          
+                                          <div class="feature-card">
+                                                              <div class="feature-icon">🔗</div>div>
+                                                              <h3>Native Integrations</h3>
+                                                              <p>Connect seamlessly with your CRM, email tools, and sales stack. Keep your data synchronized across all your favorite platforms.</p>
+                                          </div>div>
+                          </div>div>
+              </div>div>
+      </section>section>
+  
+      <!-- Workflow Section -->
+      <section class="workflow" id="workflow">
+              <div class="workflow-content">
+                          <div class="workflow-text">
+                                          <h2>Your Path to More Qualified Leads</h2>
+                                          
+                                          <div class="workflow-step">
+                                                              <div class="workflow-step-number">1</div>div>
+                                                              <div class="workflow-step-content">
+                                                                                      <h4>Define Your Campaign</h4>
+                                                                                      <p>Create a new campaign and set your goals in under 2 minutes.</p>
+                                                              </div>div>
+                                          </div>div>
+                          
+                                          <div class="workflow-step">
+                                                              <div class="workflow-step-number">2</div>div>
+                                                              <div class="workflow-step-content">
+                                                                                      <h4>Target Your Audience</h4>
+                                                                                      <p>Build your Ideal Customer Profile with advanced filters. See millions of matching leads instantly.</p>
+                                                              </div>div>
+                                          </div>div>
+                          
+                                          <div class="workflow-step">
+                                                              <div class="workflow-step-number">3</div>div>
+                                                              <div class="workflow-step-content">
+                                                                                      <h4>Generate Personalized Messages</h4>
+                                                                                      <p>Let AI create compelling, personalized outreach copy tailored to each prospect.</p>
+                                                              </div>div>
+                                          </div>div>
+                          
+                                          <div class="workflow-step">
+                                                              <div class="workflow-step-number">4</div>div>
+                                                              <div class="workflow-step-content">
+                                                                                      <h4>Set Up Your Sequence</h4>
+                                                                                      <p>Configure multi-touch campaigns with optimal timing and follow-ups.</p>
+                                                              </div>div>
+                                          </div>div>
+                          
+                                          <div class="workflow-step">
+                                                              <div class="workflow-step-number">5</div>div>
+                                                              <div class="workflow-step-content">
+                                                                                      <h4>Launch & Track</h4>
+                                                                                      <p>Deploy your campaign and monitor performance in real-time with detailed analytics.</p>
+                                                              </div>div>
+                                          </div>div>
+                          </div>div>
+              
+                          <div class="workflow-image">
+                                          <p>Campaign workflow visualization</p>
+                          </div>div>
+              </div>div>
+      </section>section>
+  
+      <!-- Results Section -->
+      <section class="results" id="results">
+              <div class="section-container">
+                          <h2 class="section-title" style="margin-bottom: 3rem;">Why Sales Teams Choose Yess</h2>
+                          
+                          <div class="results-content">
+                                          <div class="result-card">
+                                                              <div class="result-number">11M+</div>div>
+                                                              <div class="result-label">Qualified Leads</div>div>
+                                                              <div class="result-description">Access to millions of verified B2B contacts with detailed company and personal information.</div>div>
+                                          </div>div>
+                          
+                                          <div class="result-card">
+                                                              <div class="result-number">3x</div>div>
+                                                              <div class="result-label">Higher Response Rates</div>div>
+                                                              <div class="result-description">AI-optimized messaging increases engagement compared to traditional cold outreach.</div>div>
+                                          </div>div>
+                          
+                                          <div class="result-card">
+                                                              <div class="result-number">50%</div>div>
+                                                              <div class="result-label">Time Saved</div>div>
+                                                              <div class="result-description">Automate lead research and outreach creation—focus on closing deals instead.</div>div>
+                                          </div>div>
+                          
+                                          <div class="result-card">
+                                                              <div class="result-number">10+</div>div>
+                                                              <div class="result-label">Hours per Week</div>div>
+                                                              <div class="result-description">Eliminate manual tasks and scale your outreach without hiring more SDRs.</div>div>
+                                          </div>div>
+                          </div>div>
+              </div>div>
+      </section>section>
+  
+      <!-- CTA Section -->
+      <section class="cta-section" id="cta">
+              <div class="cta-content">
+                          <h2>Ready to Transform Your Sales Process?</h2>
+                          <p>Join hundreds of revenue teams using Yess to close more deals and grow faster.</p>
+                          <button class="btn btn-primary">Start Your Free Trial</button>button>
+              </div>div>
+      </section>section>
+  
+      <!-- Footer -->
+      <footer>
+                <div class="footer-content">
+                              <div class="footer-section">
+                                                <h4>Product</h4>
+                                                <a href="#">Features</a>a>
+                                                <a href="#">Pricing</a>a>
+                                                <a href="#">Security</a>a>
+                                                <a href="#">Roadmap</a>a>
+                              </div>div>
+
+                              <div class="footer-section">
+                                                <h4>Company</h4>
+                                                <a href="#">About</a>a>
+                                                <a href="#">Blog</a>a>
+                                                <a href="#">Careers</a>a>
+                                                <a href="#">Contact</a>a>
+                              </div>div>
+
+                              <div class="footer-section">
+                                                <h4>Resources</h4>
+                                                <a href="#">Documentation</a>a>
+                                                <a href="#">API Docs</a>a>
+                                                <a href="#">Templates</a>a>
+                                                <a href="#">Guides</a>a>
+                              </div>div>
+
+                              <div class="footer-section">
+                                                <h4>Legal</h4>
+                                                <a href="#">Privacy Policy</a>a>
+                                                <a href="#">Terms of Service</a>a>
+                                                <a href="#">Security</a>a>
+                                                <a href="#">Compliance</a>a>
+                              </div>div>
+                </div>div>
+
+                <div class="footer-bottom">
+                              <p>&copy; 2025 Yess. All rights reserved.</p>p>
+                              <div style="display: flex; gap: 1.5rem;">
+                                                <a href="#">Twitter</a>a>
+                                                <a href="#">LinkedIn</a>a>
+                                                <a href="#">GitHub</a>a>
+                              </div>div>
+                </div>div>
+      </footer>
+  </body>
+</html>html>
+      </footer></p></p></h3></h1>
+                                </nav>
+        </header>
+  </body>
+      </style></title>
+  </head>
